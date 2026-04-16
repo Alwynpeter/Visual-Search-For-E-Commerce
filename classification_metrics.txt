@@ -1,0 +1,18 @@
+Overall Accuracy (Top 10 Classes Subset): 96.20%
+
+              precision    recall  f1-score   support
+
+     Tshirts       1.00      0.94      0.97       392
+      Shirts       0.99      0.98      0.99       185
+Casual Shoes       0.99      0.92      0.95       160
+     Watches       1.00      0.99      1.00       167
+Sports Shoes       0.92      0.99      0.95       141
+      Kurtas       1.00      0.98      0.99       103
+        Tops       0.81      0.96      0.88       101
+    Handbags       1.00      0.98      0.99       122
+       Heels       1.00      0.92      0.96        76
+  Sunglasses       1.00      1.00      1.00        53
+
+   micro avg       0.97      0.96      0.97      1500
+   macro avg       0.97      0.97      0.97      1500
+weighted avg       0.98      0.96      0.97      1500

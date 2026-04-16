@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepFashion Visual Search | Premium E-Commerce</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0A0F1D; /* Deep Navy Blue */
+            --surface: #14161C; /* Rich Charcoal Black */
+            --surface-hover: #1D2028;
+            --gold: #D4AF37; /* Metallic Gold */
+            --emerald: #50C878; /* Subtle Emerald */
+            --text-main: #FFFFFF;
+            --text-muted: #A0AAB2;
+            --border: rgba(212, 175, 55, 0.15); /* Gold outline */
+            --glass: rgba(20, 22, 28, 0.85); /* Charcoal glass */
+            --radius-md: 12px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+            --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Sleek Navigation Bar */
+        .navbar {
+            background: var(--glass);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 48px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            font-weight: 500;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Cinematic Hero Section */
+        .hero {
+            position: relative;
+            width: 100%;
+            min-height: 90vh;
+            background-color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding-top: 80px; /* Offset nav */
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center 30%;
+            opacity: 0.35;
+            z-index: 0;
+        }
+
+        .hero-overlay-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 30%, var(--bg) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            padding: 0 24px;
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            color: var(--text-main);
+            text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .hero-title span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        /* Upload Card */
+        .upload-card {
+            background: var(--glass);
+            -webkit-backdrop-filter: blur(24px);
+            backdrop-filter: blur(24px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 56px 40px;
+            text-align: center;
+            box-shadow: var(--shadow-premium);
+            width: 100%;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .upload-card.drag-active {
+            border-color: var(--gold);
+            background: rgba(20, 22, 28, 0.95);
+            transform: translateY(-4px);
+            box-shadow: 0 30px 60px rgba(212, 175, 55, 0.15);
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 24px;
+            opacity: 0.9;
+        }
+
+        .upload-title {
+            font-size: 24px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+            color: var(--gold);
+        }
+
+        .upload-sub {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 32px;
+            font-weight: 300;
+        }
+
+        /* Gold Action Button */
+        .md-btn {
+            background: var(--gold);
+            color: #000;
+            padding: 16px 40px;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .md-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+            background: #EED47A;
+        }
+        
+        input[type="file"] { display: none; }
+
+        /* Trust Badges */
+        .trust-badges {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: -24px;
+            padding-bottom: 60px;
+        }
+        
+        .badge-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-muted);
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .badge-item span { color: var(--gold); font-size: 18px; }
+
+        /* Loader */
+        .loader-wrapper {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 32px;
+        }
+        
+        .md-circular-progress {
+            width: 44px;
+            height: 44px;
+            border: 3px solid rgba(212, 175, 55, 0.1);
+            border-top: 3px solid var(--gold);
+            border-radius: 50%;
+            animation: spin 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            margin-bottom: 16px;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        
+        .loading-text {
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Main Content Container */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 48px 80px 48px;
+            width: 100%;
+        }
+
+        /* Results Section */
+        .results-container {
+            display: none;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .results-header {
+            font-size: 40px;
+            font-weight: 600;
+            color: var(--gold);
+            text-align: center;
+            padding-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        /* Premium Charcoal Cards */
+        .card {
+            background-color: var(--surface);
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s ease;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.03);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 175, 55, 0.4); /* Gold Hover Border */
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.1);
+        }
+
+        .card-img-container {
+            width: 100%;
+            height: 380px;
+            background-color: #00A;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.04);
+        }
+
+        .card-body {
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: var(--surface);
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 400;
+            color: var(--text-main);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            opacity: 0.9;
+        }
+
+        .card-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 12px;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.5px;
+        }
+
+        .card-category {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Emerald Highlights for Matches */
+        .md-chip {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.6);
+            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(4px);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 2px;
+            font-size: 10px;
+            font-weight: 700;
+            border: 1px solid rgba(255,255,255,0.1);
+            z-index: 10;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .md-chip.match {
+            background: rgba(80, 200, 120, 0.15); /* Emerald Green bg */
+            color: var(--emerald);
+            border-color: rgba(80, 200, 120, 0.4);
+            box-shadow: 0 0 15px rgba(80, 200, 120, 0.1);
+        }
+
+    </style>
+</head>
+
+<body>
+    
+    <!-- Sleek Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-logo">Visual<span>Search</span></div>
+        <div class="nav-links">
+            <a href="#">Collections</a>
+            <a href="#">Boutique</a>
+            <a href="#">Concierge</a>
+        </div>
+    </nav>
+    
+    <!-- Cinematic Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay-gradient"></div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">Discover <span>Haute Couture</span> with AI Precision.</h1>
+            
+            <!-- Luxury Upload Card -->
+            <div class="upload-card" id="drop-zone">
+                <div class="upload-icon">💎</div>
+                <h2 class="upload-title">Drop your inspiration here</h2>
+                <p class="upload-sub">We will find identical luxury pieces across global boutiques.</p>
+
+                <label for="file-input" class="md-btn">Select Image</label>
+                <input type="file" id="file-input" accept="image/jpeg, image/png">
+
+                <div class="loader-wrapper" id="loader">
+                    <div class="md-circular-progress"></div>
+                    <div class="loading-text">Analyzing Silhouette...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <div class="trust-badges">
+        <div class="badge-item"><span>✨</span> AI Visual Precision</div>
+        <div class="badge-item"><span>🔒</span> Secure Processing</div>
+        <div class="badge-item"><span>⚡</span> Global Sourcing</div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Dynamic Results Section -->
+        <section class="results-container" id="results-container">
+            <h2 class="results-header serif">Matching Visual Products</h2>
+            <div class="grid" id="results-grid">
+                <!-- Javascript will inject cards here -->
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const loader = document.getElementById('loader');
+        const resultsContainer = document.getElementById('results-container');
+        const resultsGrid = document.getElementById('results-grid');
+
+        // Force absolute URL to bypass browser file:// path logic if opened manually
+        const API_URL = 'http://127.0.0.1:8000/search/image/';
+
+        // --- Drag and Drop Events ---
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.add('drag-active'), false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.remove('drag-active'), false);
+        });
+
+        // Handle File Drop
+        dropZone.addEventListener('drop', (e) => {
+            let dt = e.dataTransfer;
+            let files = dt.files;
+            handleFiles(files);
+        });
+
+        // Handle Click Upload
+        fileInput.addEventListener('change', function () {
+            handleFiles(this.files);
+        });
+
+        function handleFiles(files) {
+            if (files.length > 0) {
+                const file = files[0];
+                if (file.type.startsWith('image/')) {
+                    uploadAndSearch(file);
+                } else {
+                    alert('Please upload a valid image file (JPG/PNG).');
+                }
+            }
+        }
+
+        // Extract filename from absolute paths securely
+        function extractFilename(absolutePath) {
+            // Handles both Windows "\\" and Linux "/" paths
+            return absolutePath.split('\\').pop().split('/').pop();
+        }
+
+        // --- Execute the Main AI API Fetch ---
+        async function uploadAndSearch(file) {
+            // Reset UI
+            resultsGrid.innerHTML = '';
+            resultsContainer.style.display = 'none';
+            document.querySelector('.md-btn').style.display = 'none';
+            document.querySelector('.upload-sub').style.display = 'none';
+            document.querySelector('.upload-title').style.display = 'none';
+            loader.style.display = 'flex';
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Server returned status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                renderResults(data.results);
+
+            } catch (error) {
+                console.error("Search Error:", error);
+                
+                // Provide more actionable feedback for "Failed to fetch"
+                if (error.name === 'TypeError' || error.message.includes('fetch')) {
+                    alert('CRITICAL: Could not connect to the AI Search Backend!\n\n' +
+                          '1. Ensure you have run "run_api.bat".\n' +
+                          '2. Check that the command window is still open.\n' +
+                          '3. Try opening http://127.0.0.1:8000/ in your browser instead.');
+                } else {
+                    alert('An error occurred: ' + error.message);
+                }
+            } finally {
+                loader.style.display = 'none';
+                document.querySelector('.md-btn').style.display = 'inline-flex';
+                document.querySelector('.upload-sub').style.display = 'block';
+                document.querySelector('.upload-title').style.display = 'block';
+            }
+        }
+
+        // --- Render UI Results ---
+        function renderResults(resultsArray) {
+            // Guard clause if no results
+            if (!resultsArray || resultsArray.length === 0) {
+                resultsGrid.innerHTML = '<p>No similar items found in the database.</p>';
+                resultsContainer.style.display = 'flex';
+                return;
+            }
+
+            resultsArray.forEach((item, index) => {
+                const details = item.details;
+                const distance = parseFloat(item.distance).toFixed(2);
+
+                // Safe Live Web URL rendering
+                const safeImageUrl = details.image_url;
+                
+                // Construct the link out to the external store if provided
+                const storeLink = details.store_link !== "#" ? details.store_link : "#";
+
+                // Add a cute 'Best Match' badge to the nearest neighbor (lowest distance)
+                const badgeHtml = index === 0 ? `<div class="md-chip match">Top Match</div>` : `<div class="md-chip">Visual Match</div>`;
+
+                // Build HTML Card
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-img-container">
+                        ${badgeHtml}
+                        <img src="${safeImageUrl}" alt="Fashion Item" class="card-img" onerror="this.src='https://placehold.co/400x400/1e293b/fff?text=Image+Loading+Error'">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-category">${details.category}</span>
+                        <h3 class="card-title">${details.name}</h3>
+                        ${storeLink !== "#" ? `<a href="${storeLink}" target="_blank" style="text-decoration: none;">` : ''}
+                            <div class="card-price serif" style="cursor: pointer;">${details.price}</div>
+                        ${storeLink !== "#" ? `</a>` : ''}
+                    </div>
+                `;
+                resultsGrid.appendChild(card);
+            });
+
+            // Make the results section visible via animation
+            resultsContainer.style.display = 'flex';
+            // Slight delay to ensure DOM paint before scrolling smoothly
+            setTimeout(() => {
+                resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+
+    </script>
+</body>
+
+</html>

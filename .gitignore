@@ -1,0 +1,21 @@
+venv_cuda/
+__pycache__/
+.vscode/
+
+# Environment Variables
+.env
+
+# Large datasets & directories
+Deep fashion 2 resized 256/
+New Dataset Resized 256/
+archive (1)/
+DeepFashion2-master/
+
+# Vector Databases and Models
+*.faiss
+*.pth
+*.h5
+
+# Large JSON or CSV (optional but recommended to avoid git bloat)
+product_metadata.json
+deepfashion2_pseudo_labels.csv
